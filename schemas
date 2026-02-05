@@ -1,0 +1,27 @@
+CREATE TABLE vagas (
+    id SERIAL PRIMARY KEY,
+    titulo VARCHAR(255) NOT NULL,
+    empresa VARCHAR(255) NOT NULL,
+    localizacao VARCHAR(255) NOT NULL,
+    salario DECIMAL(10, 2) NOT NULL,
+    skills TEXT[] NOT NULL,
+    tipo_contrato VARCHAR(50) NOT NULL,
+    data_publicacao TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+    link NVARCHAR(255) NOT NULL, UNIQUE (link)
+
+)
+
+CREATE TABLE skills (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(255) NOT NULL UNIQUE
+)
+
+CREATE TABLE vagaskills (
+    vaga_id INT,
+    skill_id INT,
+    PRIMARY KEY (vaga_id, skill_id),
+    FOREIGN KEY (vaga_id) REFERENCES vagas(id) on DELETE CASCADE,
+    FOREIGN KEY (skill_id) REFERENCES skills(id)
+)
+
+--Next step, create a index on skills.nome for faster search
